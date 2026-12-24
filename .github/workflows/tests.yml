@@ -1,0 +1,12 @@
+name: tests
+on: [push, pull_request]
+
+jobs:
+  matlab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: matlab-actions/setup-matlab@v3
+      - uses: matlab-actions/run-command@v3
+        with:
+          command: run('tests/run_tests.m'), main
