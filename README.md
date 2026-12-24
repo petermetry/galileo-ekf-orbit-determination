@@ -29,7 +29,7 @@ The first stage gives this state, with the uncertainty scaled to the size of the
 | vy [km/s] | 6.2283709 | 6.22877089 | 0.00000014 |
 | air density at 300 km [kg/km³] | 0.01808 | 0.0170827 | 0.0000036 |
 
-All five values are within 1 sigma of a round orbit: perigee at 300 km, eccentricity 0.3, density 0.01708 kg/km³. If the data were made from that orbit, ground tracking alone is 13 cm off at the end and the filter 1 cm.
+All five values are within 1 sigma of an orbit with round numbers: perigee at 300 km, eccentricity 0.3, density 0.01708 kg/km³. If the data were made from that orbit, ground tracking alone is 13 cm off at the end and the filter 1 cm.
 
 ![Innovations, clock bias and position uncertainty](figures/filter.png)
 
@@ -45,7 +45,7 @@ The error shows long before that. The second pseudo-range, after 10 s, misses it
 
 **Range beats Doppler here.** Range alone gives the full accuracy of the ground solution, range-rate alone is about 50 times worse. The accuracies of 1 cm and 1 mm/s have a ratio of 10 s, very short compared with the 1480 s in which the orbit turns by one radian. For the [Mercury orbiter](https://github.com/petermetry/mercury-orbit-determination) it is the other way round.
 
-**The stated accuracy of the ground data is ten times too good.** The residuals are white noise of 10 cm and 1 cm/s, not 1 cm and 1 mm/s. The covariance is scaled by this factor before it goes to the filter. Without the scaling the filter trusts the ground orbit too much and ends 9 cm from the round orbit, not 1 cm.
+**The stated accuracy of the ground data is ten times too good.** The residuals are white noise of 10 cm and 1 cm/s, not 1 cm and 1 mm/s. The covariance is scaled by this factor before it goes to the filter. Without the scaling the filter trusts the ground solution too much and ends 9 cm from the round-number orbit, not 1 cm.
 
 **The range-rate has its own convention.** In the Galileo file it is divided by the pseudo-range, clock error included. The clock error is worth 15 to 34 km, so this changes the range-rate by up to 8.7 m/s. With the textbook formula, which divides by the geometric range, the innovations have an rms of 4.4 m/s and the position is up to 4.7 m off.
 
