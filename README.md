@@ -66,7 +66,7 @@ main                         % tables, plots and results/
 run('tests/run_tests.m')
 ```
 
-Both take less than 20 seconds, in MATLAB or GNU Octave. The figures and animations are drawn from `results/` in Python:
+Both take less than 20 seconds, in MATLAB or GNU Octave. GitHub runs them in MATLAB at every push. The figures and animations are drawn from `results/` in Python:
 
 ```bash
 pip install -r graphics/requirements.txt
